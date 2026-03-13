@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Radiology Report | AI Insights</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(50, 17, 212, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(50, 17, 212, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-white/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-primary p-2 rounded-lg text-white">
+                    <span class="material-symbols-outlined">radiology</span>
+                </div>
+                <a href="index.html" class="hover:opacity-80 transition-opacity">
+                    <h1 class="text-xl font-bold tracking-tight">RadReport <span class="text-primary">AI</span></h1>
+                    <p class="text-xs text-slate-400 font-medium">Diagnostic Intelligence System</p>
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button
+                    class="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition-colors text-sm font-semibold">
+                    <span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+                    Download PDF
+                </button>
+                <button
+                    class="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition-colors text-sm font-semibold">
+                    <span class="material-symbols-outlined text-sm">description</span>
+                    TXT
+                </button>
+                <button
+                    class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/80 text-white rounded-lg transition-colors text-sm font-semibold">
+                    <span class="material-symbols-outlined text-sm">content_copy</span>
+                    Copy
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Breadcrumbs & Header -->
+        <div class="mb-8">
+            <nav class="flex items-center gap-2 text-sm text-slate-400 mb-4">
+                <a class="hover:text-primary transition-colors" href="index.html">Dashboard</a>
+                <span class="material-symbols-outlined text-xs">chevron_right</span>
+                <a class="hover:text-primary transition-colors" href="history.html">History</a>
+                <span class="material-symbols-outlined text-xs">chevron_right</span>
+                <span class="text-slate-100">Report View</span>
+            </nav>
+            <div class="flex justify-between items-end">
+                <div>
+                    <h2 class="text-4xl font-bold mb-2" id="report-title">Chest Radiograph Report</h2>
+                    <p class="text-slate-400" id="report-meta">Loading...</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="text-right">
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Status</p>
+                        <span id="report-status-badge"
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-500/10 text-slate-400 border border-slate-500/20 text-xs font-bold mt-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                            Loading...
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 gap-8">
+            <!-- Structured Report Column -->
+            <div class="space-y-6">
+                <!-- Navigation Tabs -->
+                <div class="flex border-b border-white/10 gap-8 mb-6">
+                    <button class="pb-4 border-b-2 border-primary text-primary font-bold text-sm">Clinical
+                        Report</button>
+                </div>
+                <!-- Findings Section -->
+                <section class="glass-panel rounded-xl p-6">
+                    <div class="flex items-center gap-2 mb-4 text-primary">
+                        <span class="material-symbols-outlined">description</span>
+                        <h3 class="text-lg font-bold">Raw Report Output</h3>
+                    </div>
+                    <div class="space-y-4 text-slate-300 leading-relaxed bg-black/20 p-4 rounded-lg font-mono text-sm whitespace-pre-wrap"
+                        id="raw-report-content">
+                        Loading generated AI diagnosis...
+                    </div>
+                </section>
+                <!-- Image Display Section -->
+                <section class="glass-panel rounded-xl p-6">
+                    <div class="flex items-center gap-2 mb-4 text-primary">
+                        <span class="material-symbols-outlined">image</span>
+                        <h3 class="text-lg font-bold">Scanned Image</h3>
+                    </div>
+                    <div class="aspect-square bg-black rounded-lg overflow-hidden border border-white/10">
+                        <img id="scan-image" src="" alt="Scan Image" class="w-full h-full object-contain" />
+                    </div>
+                </section>
+            </div>
+
+            <!-- Feedback Section -->
+            <section class="glass-panel rounded-xl p-6 mt-0" id="feedback-section">
+                <div class="flex items-center gap-2 mb-6 text-primary">
+                    <span class="material-symbols-outlined">rate_review</span>
+                    <h3 class="text-lg font-bold">Radiologist Feedback</h3>
+                    <span class="ml-auto text-xs text-slate-400 bg-primary/10 px-2 py-1 rounded-full border border-primary/20">Helps improve accuracy</span>
+                </div>
+
+                <!-- Already Submitted Banner -->
+                <div id="feedback-submitted-banner" class="hidden mb-4 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2 text-emerald-400 text-sm">
+                    <span class="material-symbols-outlined text-base">check_circle</span>
+                    <span>Feedback already submitted for this report. You can update it below.</span>
+                </div>
+
+                <!-- Star Rating -->
+                <div class="mb-5">
+                    <p class="text-sm text-slate-400 font-medium mb-2">Overall AI Accuracy Rating</p>
+                    <div class="flex gap-2" id="star-rating">
+                        <button data-star="1" class="star-btn text-3xl text-slate-600 hover:text-yellow-400 transition-colors">★</button>
+                        <button data-star="2" class="star-btn text-3xl text-slate-600 hover:text-yellow-400 transition-colors">★</button>
+                        <button data-star="3" class="star-btn text-3xl text-slate-600 hover:text-yellow-400 transition-colors">★</button>
+                        <button data-star="4" class="star-btn text-3xl text-slate-600 hover:text-yellow-400 transition-colors">★</button>
+                        <button data-star="5" class="star-btn text-3xl text-slate-600 hover:text-yellow-400 transition-colors">★</button>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1" id="rating-label">Not rated</p>
+                </div>
+
+                <!-- Finding Correctness -->
+                <div class="mb-5">
+                    <p class="text-sm text-slate-400 font-medium mb-2">Is the AI finding correct?</p>
+                    <div class="flex gap-3">
+                        <button id="btn-correct" onclick="setCorrect(true)"
+                            class="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 text-sm font-semibold transition-all hover:border-emerald-500 hover:text-emerald-400">
+                            <span class="material-symbols-outlined text-base">thumb_up</span> Correct
+                        </button>
+                        <button id="btn-incorrect" onclick="setCorrect(false)"
+                            class="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 text-sm font-semibold transition-all hover:border-red-500 hover:text-red-400">
+                            <span class="material-symbols-outlined text-base">thumb_down</span> Incorrect
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Correction Text (shown when incorrect) -->
+                <div id="correction-area" class="mb-5 hidden">
+                    <label class="text-sm text-slate-400 font-medium mb-2 block">What is the correct finding?</label>
+                    <input id="correction-input" type="text" placeholder="e.g. Pleural effusion, Cardiomegaly..."
+                        class="w-full bg-slate-900/50 border border-white/10 rounded-lg py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-slate-500" />
+                </div>
+
+                <!-- Comments -->
+                <div class="mb-6">
+                    <label class="text-sm text-slate-400 font-medium mb-2 block">Additional Comments <span class="text-slate-600">(optional)</span></label>
+                    <textarea id="feedback-comments" rows="3" placeholder="Share any observations or suggestions..."
+                        class="w-full bg-slate-900/50 border border-white/10 rounded-lg py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-slate-500 resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex items-center gap-4">
+                    <button id="submit-feedback-btn" onclick="submitFeedback()"
+                        class="flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary/80 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-base">send</span>
+                        Submit Feedback
+                    </button>
+                    <p id="feedback-status-msg" class="text-sm text-slate-400 hidden"></p>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+    <script>
+        async function loadReport() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const reportId = urlParams.get('id');
+
+                if (!reportId) {
+                    document.getElementById('report-meta').innerText = "No Report ID provided";
+                    return;
+                }
+
+                const res = await fetch(`/api/reports/${reportId}`);
+                const data = await res.json();
+
+                if (data.error) {
+                    document.getElementById('report-meta').innerText = "Report not found";
+                    return;
+                }
+
+                document.getElementById('report-meta').innerText = `Patient: ${data.patientName} • ID: ${data.patientId} • Exam Date: ${data.date}`;
+                document.getElementById('raw-report-content').innerText = data.rawReport || "No raw report data available.";
+
+                if (data.imageUrl) {
+                    document.getElementById('scan-image').src = data.imageUrl;
+                }
+
+                const badge = document.getElementById('report-status-badge');
+                if (data.status === "Verified") {
+                    badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold mt-1";
+                    badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Verified`;
+                } else {
+                    badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 text-xs font-bold mt-1";
+                    badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse"></span> ${data.status}`;
+                }
+            } catch (e) {
+                console.error("Failed to load report", e);
+            }
+        }
+
+        // ── Feedback logic ──────────────────────────────────────────────
+        let selectedRating = 0;
+        let findingCorrect = null;
+        const ratingLabels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+
+        document.querySelectorAll('.star-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedRating = parseInt(btn.dataset.star);
+                renderStars(selectedRating);
+            });
+            btn.addEventListener('mouseover', () => renderStars(parseInt(btn.dataset.star)));
+            btn.addEventListener('mouseout', () => renderStars(selectedRating));
+        });
+
+        function renderStars(count) {
+            document.querySelectorAll('.star-btn').forEach((b, i) => {
+                b.classList.toggle('text-yellow-400', i < count);
+                b.classList.toggle('text-slate-600', i >= count);
+            });
+            document.getElementById('rating-label').innerText = count ? ratingLabels[count] : 'Not rated';
+        }
+
+        function setCorrect(value) {
+            findingCorrect = value;
+            document.getElementById('btn-correct').className = value
+                ? 'flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-500 text-emerald-400 text-sm font-semibold transition-all'
+                : 'flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 text-sm font-semibold transition-all hover:border-emerald-500 hover:text-emerald-400';
+            document.getElementById('btn-incorrect').className = !value
+                ? 'flex items-center gap-2 px-4 py-2 rounded-lg border border-red-500 text-red-400 text-sm font-semibold transition-all'
+                : 'flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 text-sm font-semibold transition-all hover:border-red-500 hover:text-red-400';
+            document.getElementById('correction-area').classList.toggle('hidden', value);
+        }
+
+        async function loadFeedback(reportId) {
+            try {
+                const res = await fetch(`/api/reports/${reportId}/feedback`);
+                const data = await res.json();
+                if (data.exists) {
+                    document.getElementById('feedback-submitted-banner').classList.remove('hidden');
+                    selectedRating = data.rating;
+                    renderStars(selectedRating);
+                    setCorrect(data.finding_correct);
+                    if (!data.finding_correct) {
+                        document.getElementById('correction-input').value = data.correction || '';
+                    }
+                    document.getElementById('feedback-comments').value = data.comments || '';
+                }
+            } catch (e) { /* no feedback yet */ }
+        }
+
+        async function submitFeedback() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const reportId = urlParams.get('id');
+            if (!reportId) return;
+
+            if (selectedRating === 0) {
+                showFeedbackMsg('Please select a star rating.', false);
+                return;
+            }
+            if (findingCorrect === null) {
+                showFeedbackMsg('Please indicate if the finding is correct.', false);
+                return;
+            }
+
+            const payload = {
+                rating: selectedRating,
+                finding_correct: findingCorrect,
+                correction: findingCorrect ? '' : (document.getElementById('correction-input').value || ''),
+                comments: document.getElementById('feedback-comments').value || ''
+            };
+
+            const btn = document.getElementById('submit-feedback-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-base">sync</span> Saving...';
+
+            try {
+                const res = await fetch(`/api/reports/${reportId}/feedback`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showFeedbackMsg('✓ Feedback saved successfully!', true);
+                    document.getElementById('feedback-submitted-banner').classList.remove('hidden');
+                } else {
+                    showFeedbackMsg('Error saving feedback.', false);
+                }
+            } catch (e) {
+                showFeedbackMsg('Network error. Please try again.', false);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-base">send</span> Submit Feedback';
+            }
+        }
+
+        function showFeedbackMsg(msg, success) {
+            const el = document.getElementById('feedback-status-msg');
+            el.innerText = msg;
+            el.className = `text-sm font-medium ${success ? 'text-emerald-400' : 'text-red-400'}`;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 4000);
+        }
+
+        // ── Init ────────────────────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', () => {
+            loadReport();
+            const urlParams = new URLSearchParams(window.location.search);
+            const reportId = urlParams.get('id');
+            if (reportId) loadFeedback(reportId);
+        });
+    </script>
+</body>
+
+</html>

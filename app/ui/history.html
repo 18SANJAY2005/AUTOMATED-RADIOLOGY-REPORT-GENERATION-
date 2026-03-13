@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Radiology AI - Report History</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(50, 17, 212, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-bg {
+            background: radial-gradient(circle at top right, rgba(50, 17, 212, 0.15), transparent),
+                radial-gradient(circle at bottom left, rgba(147, 51, 234, 0.1), transparent);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="flex h-screen overflow-hidden gradient-bg">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-64 border-r border-primary/20 bg-background-light/50 dark:bg-background-dark/50 backdrop-blur-md flex flex-col h-full">
+            <div class="p-6 flex items-center gap-3">
+                <div
+                    class="size-10 rounded-xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">radiology</span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-tight">Radiology AI</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Advanced Chest X-Ray</p>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 py-4 space-y-2">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors group"
+                    href="index.html">
+                    <span class="material-symbols-outlined text-slate-500 group-hover:text-primary">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors group"
+                    href="upload.html">
+                    <span class="material-symbols-outlined text-slate-500 group-hover:text-primary">cloud_upload</span>
+                    <span class="font-medium">Upload</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors group"
+                    href="assistant.html">
+                    <span class="material-symbols-outlined text-slate-500 group-hover:text-primary">description</span>
+                    <span class="font-medium">Reports</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary border border-primary/30 group"
+                    href="history.html">
+                    <span class="material-symbols-outlined">history</span>
+                    <span class="font-medium">History</span>
+                </a>
+
+            </nav>
+            <div class="p-4 border-t border-primary/10">
+
+
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-8 relative">
+            <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight mb-1">Report History</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Review and manage past diagnostic findings and AI
+                        analyses.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button
+                        class="p-2 rounded-lg bg-background-light dark:bg-slate-800 border border-primary/10 hover:border-primary/50 transition-all">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button
+                        class="px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg flex items-center gap-2 transition-all shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-sm">add</span>
+                        <span>New Scan</span>
+                    </button>
+                </div>
+            </header>
+            <!-- Filters and Search -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-8">
+                <div class="lg:col-span-2 relative">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input
+                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-background-light/50 dark:bg-slate-800/50 border border-primary/10 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none backdrop-blur-sm"
+                        placeholder="Search by Patient ID or Name..." type="text" />
+                </div>
+                <div class="relative">
+                    <select
+                        class="w-full px-4 py-3 rounded-xl bg-background-light/50 dark:bg-slate-800/50 border border-primary/10 focus:ring-2 focus:ring-primary/50 outline-none appearance-none backdrop-blur-sm cursor-pointer">
+                        <option>Finding: All Types</option>
+                        <option>Pneumonia</option>
+                        <option>Pneumothorax</option>
+                        <option>Nodule</option>
+                        <option>Clear</option>
+                    </select>
+                    <span
+                        class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">keyboard_arrow_down</span>
+                </div>
+                <div class="relative">
+                    <select
+                        class="w-full px-4 py-3 rounded-xl bg-background-light/50 dark:bg-slate-800/50 border border-primary/10 focus:ring-2 focus:ring-primary/50 outline-none appearance-none backdrop-blur-sm cursor-pointer">
+                        <option>Date: Last 30 Days</option>
+                        <option>Last 7 Days</option>
+                        <option>Today</option>
+                        <option>Custom Range</option>
+                    </select>
+                    <span
+                        class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">calendar_month</span>
+                </div>
+            </div>
+            <!-- Reports Table / List -->
+            <div class="glass-card rounded-2xl overflow-hidden shadow-2xl shadow-primary/5">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-primary/10 bg-primary/5">
+                            <th
+                                class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Patient Details</th>
+                            <th
+                                class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Date &amp; Time</th>
+                            <th
+                                class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Primary Finding</th>
+                            <th
+                                class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                AI Confidence</th>
+                            <th
+                                class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Status</th>
+                            <th
+                                class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right">
+                                Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-primary/5" id="history-table-body">
+                        <!-- Rows will be injected here by JS -->
+                    </tbody>
+                </table>
+                <!-- Pagination -->
+                <div class="px-6 py-4 border-t border-primary/10 flex items-center justify-between bg-primary/5">
+                    <p class="text-sm text-slate-500" id="pagination-text">Showing 0 reports</p>
+                    <div class="flex gap-2">
+                        <button
+                            class="px-3 py-1.5 rounded-lg border border-primary/20 hover:bg-primary/10 transition-colors flex items-center gap-1 text-sm font-medium">
+                            <span class="material-symbols-outlined text-base">chevron_left</span> Previous
+                        </button>
+                        <button class="px-3 py-1.5 rounded-lg bg-primary text-white text-sm font-medium">1</button>
+                        <button
+                            class="px-3 py-1.5 rounded-lg border border-primary/20 hover:bg-primary/10 transition-colors flex items-center gap-1 text-sm font-medium">
+                            Next <span class="material-symbols-outlined text-base">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Dashboard Stats Summary (Small Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+                    <div class="size-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">folder_open</span>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Total Reports</p>
+                        <p class="text-2xl font-bold" id="hist-total">0</p>
+                    </div>
+                </div>
+                <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+                    <div
+                        class="size-12 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                        <span class="material-symbols-outlined">pending_actions</span>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Pending Review</p>
+                        <p class="text-2xl font-bold" id="hist-pending">0</p>
+                    </div>
+                </div>
+                <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+                    <div
+                        class="size-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                        <span class="material-symbols-outlined">verified</span>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Accuracy Avg.</p>
+                        <p class="text-2xl font-bold">96.8%</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        async function loadHistory() {
+            try {
+                const res = await fetch('/api/history');
+                const historyList = await res.json();
+
+                const tbody = document.getElementById('history-table-body');
+                tbody.innerHTML = '';
+
+                historyList.forEach(item => {
+                    let statusBadge = item.status === "Verified"
+                        ? `<span class="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                    <span class="size-1.5 rounded-full bg-emerald-500"></span> Verified </span>`
+                        : `<span class="flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+                    <span class="size-1.5 rounded-full bg-amber-500 animate-pulse"></span> ${item.status} </span>`;
+
+                    let findingBadge = item.finding === "Clear"
+                        ? `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">${item.finding}</span>`
+                        : `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">${item.finding}</span>`;
+
+                    let tr = document.createElement('tr');
+                    tr.className = "hover:bg-primary/5 transition-colors group cursor-pointer";
+                    tr.onclick = () => window.location.href = `assistant.html?id=${item.id}`;
+                    tr.innerHTML = `
+                <td class="px-6 py-4">
+                    <div class="font-medium text-slate-900 dark:text-slate-100">${item.patientName}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">${item.patientId}</div>
+                </td>
+                <td class="px-6 py-4 text-sm">
+                    <div>${item.date.split(' ')[0]} ${item.date.split(' ')[1] || ''}</div>
+                    <div class="text-xs text-slate-500">${item.date.split(' ')[2] || ''}</div>
+                </td>
+                <td class="px-6 py-4">
+                    ${findingBadge}
+                </td>
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 h-1.5 w-16 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-primary" style="width: ${parseFloat(item.confidence)}%;"></div>
+                        </div>
+                        <span class="text-sm font-semibold">${item.confidence}</span>
+                    </div>
+                </td>
+                <td class="px-6 py-4">${statusBadge}</td>
+                <td class="px-6 py-4 text-right" onclick="event.stopPropagation()">
+                    <div class="flex items-center justify-end gap-1">
+                        <button class="p-2 hover:bg-primary/20 rounded-lg transition-colors text-primary" title="View Report" onclick="window.location.href='assistant.html?id=${item.id}'">
+                            <span class="material-symbols-outlined text-lg">visibility</span>
+                        </button>
+                    </div>
+                </td>
+            `;
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById('pagination-text').innerText = `Showing ${historyList.length} reports`;
+                document.getElementById('hist-total').innerText = historyList.length;
+                document.getElementById('hist-pending').innerText = historyList.filter(i => i.status !== 'Verified').length;
+
+            } catch (e) {
+                console.error("Failed to load history", e);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', loadHistory);
+    </script>
+</body>
+
+</html>
+```

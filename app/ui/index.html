@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Radiology AI Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0814",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gradient-bg {
+            background: radial-gradient(circle at top left, #1a0b5a, #0a0814);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen gradient-bg">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-72 h-full glass border-r border-primary/20 flex flex-col p-6 gap-8">
+            <div class="flex items-center gap-3">
+                <div
+                    class="size-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+                    <span class="material-symbols-outlined">radiology</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-slate-100">Radiology AI</h1>
+                    <p class="text-xs text-slate-400">Diagnostic Assistant</p>
+                </div>
+            </div>
+            <nav class="flex-1 flex flex-col gap-2">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white transition-all shadow-lg shadow-primary/30"
+                    href="index.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-100 transition-all"
+                    href="upload.html">
+                    <span class="material-symbols-outlined">cloud_upload</span>
+                    <span class="font-medium">Upload</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-100 transition-all"
+                    href="history.html">
+                    <span class="material-symbols-outlined">history</span>
+                    <span class="font-medium">History</span>
+                </a>
+
+            </nav>
+
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-8">
+            <header class="flex justify-between items-center mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-100 tracking-tight">Chest X-Ray Dashboard</h2>
+                    <p class="text-slate-400 mt-1">Real-time radiology report generation and analysis</p>
+                </div>
+                <div class="flex items-center gap-4">
+                </div>
+            </header>
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="glass p-6 rounded-2xl border-white/5 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-primary/10 rounded-lg text-primary">
+                            <span class="material-symbols-outlined">image</span>
+                        </div>
+                        <span class="text-emerald-400 text-sm font-semibold">+12%</span>
+                    </div>
+                    <p class="text-slate-400 text-sm font-medium">Total Images</p>
+                    <p class="text-3xl font-bold text-slate-100 mt-1 tracking-tight" id="stat-total-images">1,240</p>
+                </div>
+                <div class="glass p-6 rounded-2xl border-white/5 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-primary/10 rounded-lg text-primary">
+                            <span class="material-symbols-outlined">description</span>
+                        </div>
+                        <span class="text-emerald-400 text-sm font-semibold">+8%</span>
+                    </div>
+                    <p class="text-slate-400 text-sm font-medium">Reports Generated</p>
+                    <p class="text-3xl font-bold text-slate-100 mt-1 tracking-tight" id="stat-reports-generated">1,190
+                    </p>
+                </div>
+                <div class="glass p-6 rounded-2xl border-white/5 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-emerald-500/10 rounded-lg text-emerald-500">
+                            <span class="material-symbols-outlined">bolt</span>
+                        </div>
+                        <span class="text-emerald-500 text-sm font-semibold">Active</span>
+                    </div>
+                    <p class="text-slate-400 text-sm font-medium">Model Status</p>
+                    <p class="text-3xl font-bold text-slate-100 mt-1 tracking-tight" id="stat-model-status">Online</p>
+                </div>
+                <div class="glass p-6 rounded-2xl border-white/5 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-orange-500/10 rounded-lg text-orange-500">
+                            <span class="material-symbols-outlined">timer</span>
+                        </div>
+                        <span class="text-orange-400 text-sm font-semibold">-0.3s</span>
+                    </div>
+                    <p class="text-slate-400 text-sm font-medium">Avg Processing Time</p>
+                    <p class="text-3xl font-bold text-slate-100 mt-1 tracking-tight" id="stat-avg-time">1.2s</p>
+                </div>
+            </div>
+            <!-- Charts and Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass p-8 rounded-3xl border-white/5">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-100">Daily Upload Activity</h3>
+                            <p class="text-slate-400 text-sm">Performance over the last 7 days</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button
+                                class="px-3 py-1 text-xs rounded-full bg-primary/20 text-primary border border-primary/30">Weekly</button>
+                            <button
+                                class="px-3 py-1 text-xs rounded-full text-slate-500 border border-white/10 hover:bg-white/5">Monthly</button>
+                        </div>
+                    </div>
+                    <div class="flex items-end justify-between h-64 px-4 gap-4">
+                        <div class="flex flex-col items-center flex-1 gap-2">
+                            <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40"
+                                style="height: 45%;"></div>
+                            <span class="text-xs text-slate-500">Mon</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 gap-2">
+                            <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40"
+                                style="height: 65%;"></div>
+                            <span class="text-xs text-slate-500">Tue</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 gap-2">
+                            <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40"
+                                style="height: 35%;"></div>
+                            <span class="text-xs text-slate-500">Wed</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 gap-2">
+                            <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40"
+                                style="height: 85%;"></div>
+                            <span class="text-xs text-slate-500">Thu</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 gap-2">
+                            <div class="w-full bg-primary rounded-t-lg shadow-lg shadow-primary/20"
+                                style="height: 95%;"></div>
+                            <span class="text-xs text-slate-200 font-bold">Fri</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 gap-2">
+                            <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40"
+                                style="height: 55%;"></div>
+                            <span class="text-xs text-slate-500">Sat</span>
+                        </div>
+                        <div class="flex flex-col items-center flex-1 gap-2">
+                            <div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary/40"
+                                style="height: 30%;"></div>
+                            <span class="text-xs text-slate-500">Sun</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl border-white/5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-100 mb-2">Model Accuracy</h3>
+                        <p class="text-slate-400 text-sm mb-6">Benchmarked against senior radiologists</p>
+                        <div class="relative size-48 mx-auto mt-4">
+                            <svg class="size-full" viewbox="0 0 36 36">
+                                <path class="stroke-slate-800"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke-width="3"></path>
+                                <path class="stroke-primary"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke-dasharray="98.4, 100" stroke-linecap="round" stroke-width="3">
+                                </path>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-4xl font-bold text-slate-100">98.4%</span>
+                                <span class="text-xs text-slate-500">Confidence</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 mt-8">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-400">Specificity</span>
+                            <span class="text-slate-100 font-bold">97.2%</span>
+                        </div>
+                        <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-full w-[97%]"></div>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-400">Sensitivity</span>
+                            <span class="text-slate-100 font-bold">99.1%</span>
+                        </div>
+                        <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full w-[99%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Recent Reports Table -->
+            <div class="mt-10 glass rounded-3xl border-white/5 overflow-hidden">
+                <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-slate-100">Recent Analyses</h3>
+                    <button class="text-primary text-sm font-bold hover:underline">View All</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-slate-500 text-sm uppercase tracking-wider">
+                                <th class="px-8 py-4 font-medium">Patient ID</th>
+                                <th class="px-8 py-4 font-medium">Study Date</th>
+                                <th class="px-8 py-4 font-medium">Finding</th>
+                                <th class="px-8 py-4 font-medium">Confidence</th>
+                                <th class="px-8 py-4 font-medium">Status</th>
+                                <th class="px-8 py-4 font-medium"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5" id="history-table-body">
+                            <!-- Dynamic rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function loadDashboard() {
+            try {
+                // Load stats
+                const statsRes = await fetch('/api/stats');
+                const stats = await statsRes.json();
+
+                document.getElementById('stat-total-images').innerText = stats.totalImages;
+                document.getElementById('stat-reports-generated').innerText = stats.reportsGenerated;
+                document.getElementById('stat-model-status').innerText = stats.modelStatus;
+                document.getElementById('stat-avg-time').innerText = stats.avgProcessingTime;
+
+                // Load history
+                const listRes = await fetch('/api/history');
+                const historyList = await listRes.json();
+
+                const tbody = document.getElementById('history-table-body');
+                tbody.innerHTML = '';
+
+                // Just show top 5 for dashboard
+                historyList.slice(0, 5).forEach(item => {
+                    let tr = document.createElement('tr');
+                    tr.className = "hover:bg-white/5 transition-all cursor-pointer";
+                    tr.onclick = () => window.location.href = `assistant.html?id=${item.id}`;
+                    tr.innerHTML = `
+                <td class="px-8 py-4 text-slate-200">${item.patientId}</td>
+                <td class="px-8 py-4 text-slate-400">${item.date}</td>
+                <td class="px-8 py-4 text-slate-200">${item.finding}</td>
+                <td class="px-8 py-4">
+                    <span class="text-emerald-400">${item.confidence}</span>
+                </td>
+                <td class="px-8 py-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500">${item.status}</span>
+                </td>
+                <td class="px-8 py-4 text-right">
+                    <span class="material-symbols-outlined text-slate-500">chevron_right</span>
+                </td>
+            `;
+                    tbody.appendChild(tr);
+                });
+
+            } catch (e) {
+                console.error('Failed to load dashboard data', e);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+
+</html>

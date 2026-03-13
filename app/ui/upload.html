@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(50, 17, 212, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glow-button {
+            box-shadow: 0 0 20px rgba(50, 17, 212, 0.4);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside
+            class="w-72 bg-slate-50 dark:bg-slate-900/50 border-r border-slate-200 dark:border-primary/20 flex flex-col fixed h-full">
+            <div class="p-6 flex items-center gap-3">
+                <div class="size-10 rounded-full bg-primary flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">clinical_notes</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold leading-tight">MediScan AI</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Radiology Department</p>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 py-4 space-y-2">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                    href="index.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white" href="upload.html">
+                    <span class="material-symbols-outlined">cloud_upload</span>
+                    <span class="text-sm font-medium">Uploads</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                    href="history.html">
+                    <span class="material-symbols-outlined">description</span>
+                    <span class="text-sm font-medium">Reports</span>
+                </a>
+
+
+            </nav>
+        </aside>
+        <!-- Main Content -->
+        <main class="ml-72 flex-1 p-8 lg:p-12">
+            <header class="mb-10">
+                <h2 class="text-3xl font-bold tracking-tight mb-2">Upload Chest X-Ray</h2>
+                <p class="text-slate-500 dark:text-slate-400 max-w-2xl">Upload high-resolution DICOM or standard image
+                    formats for instant AI-driven diagnostic assistance and automated report drafting.</p>
+            </header>
+            <!-- Glassmorphic Upload Zone -->
+            <section class="mb-10">
+                <div
+                    class="glass-effect rounded-xl border-2 border-dashed border-primary/30 p-16 flex flex-col items-center justify-center text-center group cursor-pointer hover:border-primary transition-all">
+                    <div
+                        class="size-20 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-4xl text-primary">upload_file</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Drag and drop chest X-ray here</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-8 max-w-sm text-sm">Our AI models support DICOM,
+                        PNG, and JPG formats. Maximum file size per upload: 50MB.</p>
+                    <button
+                        class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-bold text-sm transition-all shadow-lg">
+                        Browse Local Files
+                    </button>
+                </div>
+            </section>
+            <!-- Preview Section -->
+            <section>
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">visibility</span>
+                        File Preview
+                    </h3>
+                    <span
+                        class="text-xs font-medium px-2 py-1 bg-green-500/10 text-green-500 rounded border border-green-500/20 uppercase tracking-widest">Ready
+                        for Analysis</span>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Image Card -->
+                    <div
+                        class="lg:col-span-7 bg-slate-50 dark:bg-slate-900/40 rounded-xl border border-slate-200 dark:border-primary/10 overflow-hidden">
+                        <div class="aspect-[4/3] bg-black relative">
+                            <div class="absolute inset-0 flex items-center justify-center opacity-80"
+                                data-alt="High contrast chest X-ray scan showing ribcage and lungs"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAqVAVp4vfcBdNuztkl5y6wrgp3LOETIZBm4Gxd_T0Fl3sZueIkX7-ICHbk3monhmDDQKQJ2JU7s8AOFiaoyjAvq7fprvyhUgj-4e__HBPoM3WUrxbpTLiUzsGQUlrwa7DwhxunzpjzGnQXX6PYRh8Cvq6mHIC52dicXUhWwIdTxZTcwn1mCNk7QmbCuFnNstxdl6aVb4T88EtQVFgm5PrhQO6JzYe6LgrgLyAgBT2wkr-8rYOdkyvR8lR6JQtem9ag2cweRNWF4Yo"); background-size: cover; background-position: center;'>
+                            </div>
+                            <!-- Scanning line overlay -->
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary/50 blur-[2px]"></div>
+                        </div>
+                    </div>
+                    <!-- Metadata and Action Card -->
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <div
+                            class="bg-slate-50 dark:bg-slate-900/40 p-6 rounded-xl border border-slate-200 dark:border-primary/10 h-full">
+                            <div class="flex items-start justify-between mb-8">
+                                <div>
+                                    <h4 class="font-bold text-lg">chest_scan_001.png</h4>
+                                    <p class="text-slate-500 text-sm mt-1">Metadata detected from header</p>
+                                </div>
+                                <button class="text-slate-400 hover:text-red-500 transition-colors">
+                                    <span class="material-symbols-outlined">delete</span>
+                                </button>
+                            </div>
+                            <div class="space-y-4 mb-10">
+                                <div
+                                    class="flex justify-between items-center py-3 border-b border-slate-200 dark:border-primary/10">
+                                    <span class="text-slate-500 text-sm">File Size</span>
+                                    <span class="font-medium">2.4MB</span>
+                                </div>
+                                <div
+                                    class="flex justify-between items-center py-3 border-b border-slate-200 dark:border-primary/10">
+                                    <span class="text-slate-500 text-sm">Format</span>
+                                    <span class="font-medium">PNG Image</span>
+                                </div>
+                                <div
+                                    class="flex justify-between items-center py-3 border-b border-slate-200 dark:border-primary/10">
+                                    <span class="text-slate-500 text-sm">Dimensions</span>
+                                    <span class="font-medium">2048 x 2048 px</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3">
+                                    <span class="text-slate-500 text-sm">Patient Anonymized</span>
+                                    <span class="text-green-500 font-medium flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Verified
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-auto">
+                                <button
+                                    class="glow-button w-full bg-primary hover:bg-primary/90 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-3 transition-all group">
+                                    <span
+                                        class="material-symbols-outlined group-hover:rotate-12 transition-transform">analytics</span>
+                                    Generate Chest X-Ray Report
+                                </button>
+                                <p class="text-center text-[11px] text-slate-500 mt-4 px-4 italic leading-relaxed">
+                                    AI generation takes approximately 15-30 seconds. This report requires final
+                                    validation by a certified medical professional.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- AI Assistant Status -->
+            <footer
+                class="mt-12 flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/10">
+                <div class="flex items-center gap-3">
+                    <div class="size-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-300">AI Processing Unit: <span
+                            class="text-primary">Online &amp; Ready</span></p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="text-[11px] text-slate-400">Model: PneumoNet-v4.2</div>
+                    <div class="text-[11px] text-slate-400">Latency: 142ms</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Create actual file input
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/png, image/jpeg, application/dicom';
+        fileInput.style.display = 'none';
+        document.body.appendChild(fileInput);
+
+        const uploadZone = document.querySelector('.glass-effect.border-dashed');
+        const browseBtn = uploadZone.querySelector('button');
+        const previewSection = document.querySelector('section:nth-of-type(2)');
+        const generateBtn = previewSection.querySelector('.glow-button');
+        const waitText = previewSection.querySelector('p.italic');
+
+        // Initially hide preview unless we have a file
+        previewSection.style.display = 'none';
+        let selectedFile = null;
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                selectedFile = e.target.files[0];
+
+                // Show preview section
+                previewSection.style.display = 'block';
+
+                // Update metadata UI
+                document.querySelector('h4.font-bold.text-lg').innerText = selectedFile.name;
+                const sizeMB = (selectedFile.size / (1024 * 1024)).toFixed(2);
+                document.querySelectorAll('.flex.justify-between.items-center.py-3')[0].querySelector('.font-medium').innerText = `${sizeMB} MB`;
+                document.querySelectorAll('.flex.justify-between.items-center.py-3')[1].querySelector('.font-medium').innerText = selectedFile.type || 'Unknown';
+
+                // Show image preview
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.querySelector('.aspect-\\[4\\/3\\].bg-black.relative > div:first-child').style.backgroundImage = `url("${e.target.result}")`;
+                }
+                reader.readAsDataURL(selectedFile);
+            }
+        });
+
+        generateBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            generateBtn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Processing...`;
+            generateBtn.disabled = true;
+            waitText.innerText = "Uploading and running inference model. Please wait...";
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            try {
+                const res = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+
+                if (data.id) {
+                    window.location.href = `assistant.html?id=${data.id}`;
+                } else {
+                    alert("Error: " + JSON.stringify(data));
+                    generateBtn.innerHTML = `<span class="material-symbols-outlined">analytics</span> Generate Chest X-Ray Report`;
+                    generateBtn.disabled = false;
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Failed to upload");
+                generateBtn.innerHTML = `<span class="material-symbols-outlined">analytics</span> Generate Chest X-Ray Report`;
+                generateBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
